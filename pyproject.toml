@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "keplr-private-key-recovery"
+version = "1.0.0"
+description = "Keplr Private Key Extractor: offline keystore and vault decryption with password recovery and raw key export."
+requires-python = ">=3.10"
+license = { text = "MIT" }
+keywords = ["keplr", "keystore", "vault", "recovery", "offline"]
+
+[project.scripts]
+keplr-private-key = "app.main:main"
+
+[tool.setuptools]
+packages = ["app"]
