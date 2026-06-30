@@ -7,3 +7,12 @@ from app.recovery import (
     build_keystore,
     decrypt_keystore,
     parse_keystore,
+    recover_with_candidates,
+)
+
+SALT = bytes(range(16))
+IV = bytes(range(16, 32))
+PASSPHRASE = "vault-pass"
+PAYLOAD = b"raw-key-material"
+
+
