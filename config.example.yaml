@@ -1,0 +1,11 @@
+# Example candidate list for `keplr-private-key recover`.
+# Copy to a local file and pass with --wordlist.
+
+keystore: wallet.json
+candidates:
+  - first-guess
+  - second-guess
+  - vault-pass
+output:
+  json: true
+  show_password: false
