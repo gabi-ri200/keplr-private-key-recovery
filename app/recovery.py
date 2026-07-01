@@ -6,3 +6,12 @@ section and an integrity MAC. Everything here is stdlib only and performs no
 network access.
 """
 
+from __future__ import annotations
+
+import hashlib
+import hmac
+import json
+from dataclasses import dataclass, field
+from typing import Iterable, List, Optional, Sequence
+
+BLOCK_BITS = 128
