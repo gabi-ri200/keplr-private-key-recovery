@@ -16,3 +16,12 @@ PASSPHRASE = "vault-pass"
 PAYLOAD = b"raw-key-material"
 
 
+def make_keystore() -> dict:
+    keystore = build_keystore(PAYLOAD, PASSPHRASE, SALT, IV)
+    return keystore.to_dict()
+
+
+class RecoveryTests(unittest.TestCase):
+    def test_parse_and_recover(self) -> None:
+        document = make_keystore()
+        keystore = parse_keystore(json.dumps(document))
