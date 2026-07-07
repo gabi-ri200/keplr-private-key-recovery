@@ -7,3 +7,11 @@ import json
 import sys
 from typing import List, Optional, Sequence
 
+from .recovery import (
+    RecoveryError,
+    RecoveryResult,
+    decrypt_keystore,
+    parse_keystore,
+    recover_with_candidates,
+)
+
