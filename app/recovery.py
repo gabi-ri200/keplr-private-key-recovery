@@ -15,3 +15,11 @@ from dataclasses import dataclass, field
 from typing import Iterable, List, Optional, Sequence
 
 BLOCK_BITS = 128
+BLOCK_BYTES = BLOCK_BITS // 8
+
+
+class RecoveryError(ValueError):
+    """Raised when a keystore cannot be parsed or decrypted."""
+
+
+@dataclass(frozen=True)
