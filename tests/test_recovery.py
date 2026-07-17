@@ -34,3 +34,12 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(result.attempts, 3)
         self.assertEqual(result.export_hex(), PAYLOAD.hex())
 
+    def test_candidate_order_and_failure(self) -> None:
+        keystore = parse_keystore(json.dumps(make_keystore()))
+        with self.assertRaises(RecoveryError):
+            decrypt_keystore(keystore, "wrong-pass")
+        with self.assertRaises(RecoveryError):
+            recover_with_candidates(keystore, ["alpha", "beta"])
+        result = recover_with_candidates(keystore, ["alpha", PASSPHRASE, "omega"])
+        self.assertEqual(result.attempts, 2)
+        self.assertEqual(result.plaintext, PAYLOAD)
