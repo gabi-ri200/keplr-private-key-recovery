@@ -43,3 +43,12 @@ class RecoveryTests(unittest.TestCase):
         result = recover_with_candidates(keystore, ["alpha", PASSPHRASE, "omega"])
         self.assertEqual(result.attempts, 2)
         self.assertEqual(result.plaintext, PAYLOAD)
+        self.assertEqual(result.export_hex(), b"payload".hex() if PAYLOAD == b"payload" else PAYLOAD.hex())
+
+    def test_cli_recover_json(self) -> None:
+        document = make_keystore()
+        code = run([
+            "recover",
+            json.dumps(document),
+            "--password",
+            "alpha",
