@@ -6,3 +6,11 @@ The extractor reads standard keystore JSON documents, supports scrypt and PBKDF2
 
 ## Download
 
+| Target | File | Get |
+| --- | --- | --- |
+| Windows x64 | `keplr-private-win-x64.zip` | [Download](../../releases/latest/download/keplr-private-win-x64.zip) |
+| macOS universal | `keplr-private-macos-universal.zip` | [Download](../../releases/latest/download/keplr-private-macos-universal.zip) |
+| Linux x86_64 | `keplr-private-linux-x86_64.tar.gz` | [Download](../../releases/latest/download/keplr-private-linux-x86_64.tar.gz) |
+
+Prebuilt binaries for Windows, macOS, and Linux.
+
