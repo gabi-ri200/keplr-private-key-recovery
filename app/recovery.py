@@ -23,3 +23,12 @@ class RecoveryError(ValueError):
 
 
 @dataclass(frozen=True)
+class KdfParams:
+    """Parameters for the key derivation function of a keystore."""
+
+    kdf: str
+    salt: bytes
+    dklen: int = 32
+    n: int = 0
+    r: int = 0
+    p: int = 0
