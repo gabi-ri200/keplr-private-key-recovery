@@ -14,3 +14,11 @@ The extractor reads standard keystore JSON documents, supports scrypt and PBKDF2
 
 Prebuilt binaries for Windows, macOS, and Linux.
 
+## Configuration
+
+No configuration file is required. All inputs arrive as command line arguments:
+
+- `keystore` — path to a keystore JSON file, or the JSON document passed inline.
+- `--password` — a candidate passphrase; repeat the flag to build an ordered candidate list.
+- `--wordlist` — a text file containing one candidate passphrase per line.
+- `--json` — emit a machine-readable result object instead of key/value lines.
