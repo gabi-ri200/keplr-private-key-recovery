@@ -15,3 +15,12 @@ from .recovery import (
     recover_with_candidates,
 )
 
+
+def _load_candidates(args: argparse.Namespace) -> List[str]:
+    candidates: List[str] = list(getattr(args, "password", None) or [])
+    wordlist = getattr(args, "wordlist", None)
+    if wordlist:
+        try:
+            with open(wordlist, "r", encoding="utf-8") as handle:
+                candidates.extend(line.rstrip("\r\n") for line in handle)
+        except OSError as exc:
