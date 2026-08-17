@@ -24,3 +24,11 @@ def _load_candidates(args: argparse.Namespace) -> List[str]:
             with open(wordlist, "r", encoding="utf-8") as handle:
                 candidates.extend(line.rstrip("\r\n") for line in handle)
         except OSError as exc:
+            raise RecoveryError(f"cannot read wordlist: {exc.strerror}") from exc
+    seen = set()
+    unique: List[str] = []
+    for item in candidates:
+        if item and item not in seen:
+            seen.add(item)
+            unique.append(item)
+    return unique
