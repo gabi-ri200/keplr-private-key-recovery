@@ -52,3 +52,12 @@ class RecoveryTests(unittest.TestCase):
             json.dumps(document),
             "--password",
             "alpha",
+            "--password",
+            PASSPHRASE,
+            "--json",
+        ])
+        self.assertEqual(code, 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
