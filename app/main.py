@@ -32,3 +32,12 @@ def _load_candidates(args: argparse.Namespace) -> List[str]:
             seen.add(item)
             unique.append(item)
     return unique
+
+
+def _emit(result: RecoveryResult, as_json: bool, show_password: bool) -> None:
+    if as_json:
+        payload = {
+            "attempts": result.attempts,
+            "export_hex": result.export_hex(),
+            "keystore_address": result.keystore.address,
+            "matched": True,
