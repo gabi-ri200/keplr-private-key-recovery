@@ -41,3 +41,11 @@ def _emit(result: RecoveryResult, as_json: bool, show_password: bool) -> None:
             "export_hex": result.export_hex(),
             "keystore_address": result.keystore.address,
             "matched": True,
+        }
+        if show_password:
+            payload["candidate"] = result.password
+        print(json.dumps(payload, sort_keys=True))
+        return
+    print(f"attempts={result.attempts}")
+    if show_password:
+        print(f"candidate={result.password}")
