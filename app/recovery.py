@@ -32,3 +32,11 @@ class KdfParams:
     n: int = 0
     r: int = 0
     p: int = 0
+    c: int = 0
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "KdfParams":
+        if not isinstance(data, dict):
+            raise RecoveryError("kdfparams must be an object")
+        name = str(data.get("kdf", "")).lower()
+        if name not in ("scrypt", "pbkdf2"):
