@@ -22,3 +22,11 @@ No configuration file is required. All inputs arrive as command line arguments:
 - `--password` — a candidate passphrase; repeat the flag to build an ordered candidate list.
 - `--wordlist` — a text file containing one candidate passphrase per line.
 - `--json` — emit a machine-readable result object instead of key/value lines.
+- `--show-password` — include the matched candidate in the result.
+
+Candidate ordering is deterministic: explicit `--password` values come first, in the order given, followed by wordlist lines. Duplicates are dropped while preserving first occurrence.
+
+## Usage
+
+Summarize an envelope before spending time on derivation:
+
