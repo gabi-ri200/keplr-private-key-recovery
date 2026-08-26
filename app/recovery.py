@@ -40,3 +40,12 @@ class KdfParams:
             raise RecoveryError("kdfparams must be an object")
         name = str(data.get("kdf", "")).lower()
         if name not in ("scrypt", "pbkdf2"):
+            raise RecoveryError(f"unsupported kdf: {name or 'missing'}")
+        salt = _decode_hex(data.get("salt"), "kdfparams.salt")
+        dklen = _positive_int(data.get("dklen", 32), "kdfparams.dklen")
+        return cls(
+            kdf=name,
+            salt=salt,
+            dklen=dklen,
+            n=_non_negative_int(data.get("n", 0), "kdfparams.n"),
+            r=_non_negative_int(data.get("r", 0), "kdfparams.r"),
