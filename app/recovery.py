@@ -49,3 +49,11 @@ class KdfParams:
             dklen=dklen,
             n=_non_negative_int(data.get("n", 0), "kdfparams.n"),
             r=_non_negative_int(data.get("r", 0), "kdfparams.r"),
+            p=_non_negative_int(data.get("p", 0), "kdfparams.p"),
+            c=_non_negative_int(data.get("c", 0), "kdfparams.c"),
+        )
+
+    def to_dict(self) -> dict:
+        out = {"kdf": self.kdf, "salt": self.salt.hex(), "dklen": self.dklen}
+        if self.kdf == "scrypt":
+            out.update({"n": self.n, "r": self.r, "p": self.p})
