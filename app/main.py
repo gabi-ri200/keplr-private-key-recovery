@@ -49,3 +49,12 @@ def _emit(result: RecoveryResult, as_json: bool, show_password: bool) -> None:
     print(f"attempts={result.attempts}")
     if show_password:
         print(f"candidate={result.password}")
+    print(f"export_hex={result.export_hex()}")
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="keplr-private-key",
+        description="Offline keystore and vault decryption with raw key export.",
+    )
+    subparsers = parser.add_subparsers(dest="command", required=True)
