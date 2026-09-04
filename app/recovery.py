@@ -57,3 +57,12 @@ class KdfParams:
         out = {"kdf": self.kdf, "salt": self.salt.hex(), "dklen": self.dklen}
         if self.kdf == "scrypt":
             out.update({"n": self.n, "r": self.r, "p": self.p})
+        else:
+            out.update({"c": self.c})
+        return out
+
+
+@dataclass(frozen=True)
+class CipherParams:
+    """Parameters for the AES-CTR cipher section of a keystore."""
+
