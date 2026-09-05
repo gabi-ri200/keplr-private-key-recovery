@@ -30,3 +30,11 @@ Candidate ordering is deterministic: explicit `--password` values come first, in
 
 Summarize an envelope before spending time on derivation:
 
+```
+keplr-private-key inspect wallet.json
+```
+
+Decrypt with a passphrase you already trust:
+
+```
+keplr-private-key decrypt wallet.json --password "your passphrase"
