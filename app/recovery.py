@@ -66,3 +66,11 @@ class KdfParams:
 class CipherParams:
     """Parameters for the AES-CTR cipher section of a keystore."""
 
+    iv: bytes
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "CipherParams":
+        if not isinstance(data, dict):
+            raise RecoveryError("cipherparams must be an object")
+        iv = _decode_hex(data.get("iv"), "cipherparams.iv")
+        if len(iv) != BLOCK_BYTES:
