@@ -67,3 +67,11 @@ def build_parser() -> argparse.ArgumentParser:
     decrypt.add_argument("--password", required=True, help="passphrase to verify")
     decrypt.add_argument("--json", action="store_true", help="emit JSON output")
 
+    recover = subparsers.add_parser("recover", help="try candidate passphrases in order")
+    recover.add_argument("keystore", help="keystore JSON file or inline JSON")
+    recover.add_argument("--password", action="append", default=[], help="candidate passphrase (repeatable)")
+    recover.add_argument("--wordlist", help="file with one candidate passphrase per line")
+    recover.add_argument("--json", action="store_true", help="emit JSON output")
+    recover.add_argument("--show-password", action="store_true", help="include the matched candidate")
+    return parser
+
