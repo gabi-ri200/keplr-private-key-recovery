@@ -74,3 +74,12 @@ class CipherParams:
             raise RecoveryError("cipherparams must be an object")
         iv = _decode_hex(data.get("iv"), "cipherparams.iv")
         if len(iv) != BLOCK_BYTES:
+            raise RecoveryError(f"iv must be {BLOCK_BYTES} bytes")
+        return cls(iv=iv)
+
+    def to_dict(self) -> dict:
+        return {"iv": self.iv.hex()}
+
+
+@dataclass(frozen=True)
+class Keystore:
