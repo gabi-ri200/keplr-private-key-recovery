@@ -58,3 +58,12 @@ def build_parser() -> argparse.ArgumentParser:
         description="Offline keystore and vault decryption with raw key export.",
     )
     subparsers = parser.add_subparsers(dest="command", required=True)
+
+    inspect = subparsers.add_parser("inspect", help="summarize a keystore envelope")
+    inspect.add_argument("keystore", help="keystore JSON file or inline JSON")
+
+    decrypt = subparsers.add_parser("decrypt", help="decrypt with a known passphrase")
+    decrypt.add_argument("keystore", help="keystore JSON file or inline JSON")
+    decrypt.add_argument("--password", required=True, help="passphrase to verify")
+    decrypt.add_argument("--json", action="store_true", help="emit JSON output")
+
