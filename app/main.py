@@ -75,3 +75,12 @@ def build_parser() -> argparse.ArgumentParser:
     recover.add_argument("--show-password", action="store_true", help="include the matched candidate")
     return parser
 
+
+def run(argv: Optional[Sequence[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(list(argv) if argv is not None else None)
+    try:
+        keystore = parse_keystore(args.keystore)
+        if args.command == "inspect":
+            summary = {
+                "address": keystore.address,
