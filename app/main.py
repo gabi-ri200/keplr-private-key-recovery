@@ -84,3 +84,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         if args.command == "inspect":
             summary = {
                 "address": keystore.address,
+                "cipher": keystore.cipher,
+                "ciphertext_bytes": len(keystore.ciphertext),
+                "kdf": keystore.kdfparams.kdf,
+                "version": keystore.version,
+            }
+            print(json.dumps(summary, sort_keys=True))
+            return 0
+        if args.command == "decrypt":
