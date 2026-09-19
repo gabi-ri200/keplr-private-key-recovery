@@ -83,3 +83,11 @@ class CipherParams:
 
 @dataclass(frozen=True)
 class Keystore:
+    """Parsed keystore envelope."""
+
+    version: int
+    ciphertext: bytes
+    mac: bytes
+    cipher: str
+    kdfparams: KdfParams
+    cipherparams: CipherParams
