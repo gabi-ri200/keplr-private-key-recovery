@@ -92,3 +92,12 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
             print(json.dumps(summary, sort_keys=True))
             return 0
         if args.command == "decrypt":
+            plaintext = decrypt_keystore(keystore, args.password)
+            result = RecoveryResult(
+                plaintext=plaintext,
+                password=args.password,
+                attempts=1,
+                keystore=keystore,
+            )
+            _emit(result, args.json, show_password=False)
+            return 0
