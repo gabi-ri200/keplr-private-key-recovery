@@ -91,3 +91,12 @@ class Keystore:
     cipher: str
     kdfparams: KdfParams
     cipherparams: CipherParams
+    address: Optional[str] = None
+    meta: dict = field(default_factory=dict)
+
+    @classmethod
+    def from_dict(cls, data: dict) -> "Keystore":
+        if not isinstance(data, dict):
+            raise RecoveryError("keystore must be a JSON object")
+        version = _positive_int(data.get("version", 1), "version")
+        ciphertext = _decode_hex(data.get("ciphertext"), "ciphertext")
