@@ -101,3 +101,11 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
             )
             _emit(result, args.json, show_password=False)
             return 0
+        candidates = _load_candidates(args)
+        if not candidates:
+            raise RecoveryError("no candidate passphrases supplied")
+        result = recover_with_candidates(keystore, candidates)
+        _emit(result, args.json, show_password=args.show_password)
+        return 0
+    except RecoveryError as exc:
+        print(f"error: {exc}", file=sys.stderr)
