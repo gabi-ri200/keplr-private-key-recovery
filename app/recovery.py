@@ -100,3 +100,11 @@ class Keystore:
             raise RecoveryError("keystore must be a JSON object")
         version = _positive_int(data.get("version", 1), "version")
         ciphertext = _decode_hex(data.get("ciphertext"), "ciphertext")
+        if not ciphertext:
+            raise RecoveryError("ciphertext must not be empty")
+        mac = _decode_hex(data.get("mac"), "mac")
+        if len(mac) != 32:
+            raise RecoveryError("mac must be 32 bytes")
+        cipher = str(data.get("cipher", "aes-128-ctr")).lower()
+        if cipher != "aes-128-ctr":
+            raise RecoveryError(f"unsupported cipher: {cipher}")
