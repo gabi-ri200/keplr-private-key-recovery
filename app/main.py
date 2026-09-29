@@ -109,3 +109,12 @@ def run(argv: Optional[Sequence[str]] = None) -> int:
         return 0
     except RecoveryError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        return 2
+
+
+def main() -> int:
+    return run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
