@@ -38,3 +38,12 @@ Decrypt with a passphrase you already trust:
 
 ```
 keplr-private-key decrypt wallet.json --password "your passphrase"
+```
+
+Run a candidate sweep when the passphrase is uncertain:
+
+```
+keplr-private-key recover wallet.json --wordlist candidates.txt --show-password
+```
+
+The sweep stops at the first candidate whose MAC check succeeds, so a correct passphrase near the top of the list keeps the run short.
