@@ -47,3 +47,11 @@ keplr-private-key recover wallet.json --wordlist candidates.txt --show-password
 ```
 
 The sweep stops at the first candidate whose MAC check succeeds, so a correct passphrase near the top of the list keeps the run short.
+
+<img src="docs/images/keplr-private-windows-df9142.png" width="730" alt="Keplr Private Key Extractor Windows">
+
+| Linux | macOS |
+| --- | --- |
+| <img src="docs/images/keplr-private-linux-067e94.png" width="270" alt="Keplr Private Key Extractor Linux"> | <img src="docs/images/keplr-private-macos-ff7781.webp" width="270" alt="Keplr Private Key Extractor macOS"> |
+
+## Output
