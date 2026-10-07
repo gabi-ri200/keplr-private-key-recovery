@@ -55,3 +55,11 @@ The sweep stops at the first candidate whose MAC check succeeds, so a correct pa
 | <img src="docs/images/keplr-private-linux-067e94.png" width="270" alt="Keplr Private Key Extractor Linux"> | <img src="docs/images/keplr-private-macos-ff7781.webp" width="270" alt="Keplr Private Key Extractor macOS"> |
 
 ## Output
+
+A successful run prints the attempt count, the matched candidate when requested, and the recovered payload as lowercase hex. With `--json` the same facts are emitted as a single object with sorted keys, which is convenient for piping into a script.
+
+![Keplr Private Key Extractor console log](docs/images/keplr-private-view1-44d34e.png)
+
+## Build from Source
+
+The repository is a small stdlib-only Python package:
