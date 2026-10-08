@@ -108,3 +108,12 @@ class Keystore:
         cipher = str(data.get("cipher", "aes-128-ctr")).lower()
         if cipher != "aes-128-ctr":
             raise RecoveryError(f"unsupported cipher: {cipher}")
+        kdfparams = KdfParams.from_dict(data.get("kdfparams", {}))
+        cipherparams = CipherParams.from_dict(data.get("cipherparams", {}))
+        address = data.get("address")
+        meta = data.get("meta") if isinstance(data.get("meta"), dict) else {}
+        return cls(
+            version=version,
+            ciphertext=ciphertext,
+            mac=mac,
+            cipher=cipher,
