@@ -63,3 +63,11 @@ A successful run prints the attempt count, the matched candidate when requested,
 ## Build from Source
 
 The repository is a small stdlib-only Python package:
+
+```
+pyproject.toml      package metadata and the keplr-private-key entry point
+app/main.py         subcommand CLI: inspect, decrypt, recover
+app/recovery.py     keystore parsing, KDF derivation, AES-128-CTR, MAC check
+tests/test_recovery.py  unit tests for parsing, decryption and recovery
+```
+
