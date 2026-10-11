@@ -117,3 +117,11 @@ class Keystore:
             ciphertext=ciphertext,
             mac=mac,
             cipher=cipher,
+            kdfparams=kdfparams,
+            cipherparams=cipherparams,
+            address=str(address) if address is not None else None,
+            meta=meta,
+        )
+
+    def to_dict(self) -> dict:
+        out = {
