@@ -71,3 +71,11 @@ app/recovery.py     keystore parsing, KDF derivation, AES-128-CTR, MAC check
 tests/test_recovery.py  unit tests for parsing, decryption and recovery
 ```
 
+Run the test suite and a syntax check with the standard library only:
+
+```
+python3 -m unittest discover -s tests -v
+python3 -m compileall -q .
+```
+
+The console script is exposed as `keplr-private-key` once the package is on the path; `python3 -m app.main` runs the same subcommands without installation.
