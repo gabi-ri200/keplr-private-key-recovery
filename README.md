@@ -79,3 +79,11 @@ python3 -m compileall -q .
 ```
 
 The console script is exposed as `keplr-private-key` once the package is on the path; `python3 -m app.main` runs the same subcommands without installation.
+
+## Limitations
+
+- Only the `aes-128-ctr` cipher and the `scrypt` and `pbkdf2` key derivation functions are supported; other envelope variants are rejected with a clear error.
+- Recovery is a dictionary sweep, not a cryptanalytic attack. A passphrase outside the supplied candidate list will not be found.
+- The MAC is verified before any payload is returned, so a wrong candidate never produces partial output.
+- Recovered material is printed to stdout in hex. Redirect or clear your shell history if that matters for your workflow.
+- This project is licensed under the MIT license; see `LICENSE` for the full terms.
