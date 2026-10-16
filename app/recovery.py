@@ -125,3 +125,11 @@ class Keystore:
 
     def to_dict(self) -> dict:
         out = {
+            "version": self.version,
+            "ciphertext": self.ciphertext.hex(),
+            "mac": self.mac.hex(),
+            "cipher": self.cipher,
+            "kdfparams": self.kdfparams.to_dict(),
+            "cipherparams": self.cipherparams.to_dict(),
+        }
+        if self.address is not None:
