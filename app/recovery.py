@@ -133,3 +133,12 @@ class Keystore:
             "cipherparams": self.cipherparams.to_dict(),
         }
         if self.address is not None:
+            out["address"] = self.address
+        if self.meta:
+            out["meta"] = self.meta
+        return out
+
+
+@dataclass(frozen=True)
+class RecoveryResult:
+    """Outcome of a successful decryption attempt."""
