@@ -142,3 +142,11 @@ class Keystore:
 @dataclass(frozen=True)
 class RecoveryResult:
     """Outcome of a successful decryption attempt."""
+
+    plaintext: bytes
+    password: str
+    attempts: int
+    keystore: Keystore
+
+    def export_hex(self) -> str:
+        return self.plaintext.hex()
