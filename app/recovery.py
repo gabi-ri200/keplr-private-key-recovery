@@ -150,3 +150,12 @@ class RecoveryResult:
 
     def export_hex(self) -> str:
         return self.plaintext.hex()
+
+    def export_text(self) -> str:
+        return self.plaintext.decode("utf-8", errors="replace")
+
+
+def _decode_hex(value: object, label: str) -> bytes:
+    if not isinstance(value, str) or not value:
+        raise RecoveryError(f"{label} must be a hex string")
+    text = value[2:] if value[:2].lower() == "0x" else value
