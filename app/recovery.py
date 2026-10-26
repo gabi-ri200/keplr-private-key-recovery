@@ -159,3 +159,11 @@ def _decode_hex(value: object, label: str) -> bytes:
     if not isinstance(value, str) or not value:
         raise RecoveryError(f"{label} must be a hex string")
     text = value[2:] if value[:2].lower() == "0x" else value
+    try:
+        return bytes.fromhex(text)
+    except ValueError as exc:
+        raise RecoveryError(f"{label} is not valid hex") from exc
+
+
+def _positive_int(value: object, label: str) -> int:
+    number = _non_negative_int(value, label)
