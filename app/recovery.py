@@ -167,3 +167,12 @@ def _decode_hex(value: object, label: str) -> bytes:
 
 def _positive_int(value: object, label: str) -> int:
     number = _non_negative_int(value, label)
+    if number <= 0:
+        raise RecoveryError(f"{label} must be positive")
+    return number
+
+
+def _non_negative_int(value: object, label: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise RecoveryError(f"{label} must be an integer")
+    if value < 0:
