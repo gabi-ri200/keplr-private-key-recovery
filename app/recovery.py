@@ -176,3 +176,11 @@ def _non_negative_int(value: object, label: str) -> int:
     if isinstance(value, bool) or not isinstance(value, int):
         raise RecoveryError(f"{label} must be an integer")
     if value < 0:
+        raise RecoveryError(f"{label} must not be negative")
+    return value
+
+
+def derive_key(password: str, params: KdfParams) -> bytes:
+    """Derive the 32 byte decryption key from a password."""
+    if not isinstance(password, str):
+        raise RecoveryError("password must be a string")
