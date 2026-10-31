@@ -184,3 +184,12 @@ def derive_key(password: str, params: KdfParams) -> bytes:
     """Derive the 32 byte decryption key from a password."""
     if not isinstance(password, str):
         raise RecoveryError("password must be a string")
+    secret = password.encode("utf-8")
+    if params.kdf == "scrypt":
+        if params.n <= 1 or params.r <= 0 or params.p <= 0:
+            raise RecoveryError("scrypt requires n > 1, r > 0 and p > 0")
+        return hashlib.scrypt(
+            secret,
+            salt=params.salt,
+            n=params.n,
+            r=params.r,
