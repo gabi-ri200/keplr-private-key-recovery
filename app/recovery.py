@@ -193,3 +193,11 @@ def derive_key(password: str, params: KdfParams) -> bytes:
             salt=params.salt,
             n=params.n,
             r=params.r,
+            p=params.p,
+            dklen=params.dklen,
+        )
+    if params.c <= 0:
+        raise RecoveryError("pbkdf2 requires a positive iteration count")
+    return hashlib.pbkdf2_hmac("sha256", secret, params.salt, params.c, dklen=params.dklen)
+
+
