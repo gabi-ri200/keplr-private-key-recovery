@@ -201,3 +201,12 @@ def derive_key(password: str, params: KdfParams) -> bytes:
     return hashlib.pbkdf2_hmac("sha256", secret, params.salt, params.c, dklen=params.dklen)
 
 
+def compute_mac(derived_key: bytes, ciphertext: bytes) -> bytes:
+    """Compute the integrity MAC over the ciphertext."""
+    return hmac.new(derived_key, ciphertext, hashlib.sha256).digest()
+
+
+def _xtime(value: int) -> int:
+    shifted = (value << 1) & 0xFF
+    return shifted ^ 0x1B if value & 0x80 else shifted
+
