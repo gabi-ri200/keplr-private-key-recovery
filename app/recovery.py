@@ -210,3 +210,11 @@ def _xtime(value: int) -> int:
     shifted = (value << 1) & 0xFF
     return shifted ^ 0x1B if value & 0x80 else shifted
 
+
+def _expand_key(key: bytes) -> List[List[int]]:
+    if len(key) != 16:
+        raise RecoveryError("aes-128-ctr requires a 16 byte key")
+    words: List[List[int]] = [list(key[i : i + 4]) for i in range(0, 16, 4)]
+    rcon = 1
+    for index in range(4, 44):
+        temp = list(words[index - 1])
