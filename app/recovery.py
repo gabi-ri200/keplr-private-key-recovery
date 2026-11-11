@@ -218,3 +218,12 @@ def _expand_key(key: bytes) -> List[List[int]]:
     rcon = 1
     for index in range(4, 44):
         temp = list(words[index - 1])
+        if index % 4 == 0:
+            temp = temp[1:] + temp[:1]
+            temp = [_SBOX[byte] for byte in temp]
+            temp[0] ^= rcon
+            rcon = _xtime(rcon)
+        words.append([words[index - 4][i] ^ temp[i] for i in range(4)])
+    return words
+
+
