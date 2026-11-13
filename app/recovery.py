@@ -227,3 +227,11 @@ def _expand_key(key: bytes) -> List[List[int]]:
     return words
 
 
+def _add_round_key(state: List[int], words: Sequence[Sequence[int]], offset: int) -> None:
+    for column in range(4):
+        word = words[offset + column]
+        for row in range(4):
+            state[column * 4 + row] ^= word[row]
+
+
+def _sub_bytes(state: List[int]) -> None:
