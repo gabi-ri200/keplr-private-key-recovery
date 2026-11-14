@@ -235,3 +235,12 @@ def _add_round_key(state: List[int], words: Sequence[Sequence[int]], offset: int
 
 
 def _sub_bytes(state: List[int]) -> None:
+    for index, byte in enumerate(state):
+        state[index] = _SBOX[byte]
+
+
+def _shift_rows(state: List[int]) -> None:
+    for row in range(1, 4):
+        values = [state[column * 4 + row] for column in range(4)]
+        values = values[row:] + values[:row]
+        for column in range(4):
