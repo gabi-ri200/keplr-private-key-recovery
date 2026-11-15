@@ -244,3 +244,11 @@ def _shift_rows(state: List[int]) -> None:
         values = [state[column * 4 + row] for column in range(4)]
         values = values[row:] + values[:row]
         for column in range(4):
+            state[column * 4 + row] = values[column]
+
+
+def _mix_columns(state: List[int]) -> None:
+    for column in range(4):
+        base = column * 4
+        a0, a1, a2, a3 = state[base : base + 4]
+        state[base] = _xtime(a0) ^ _xtime(a1) ^ a1 ^ a2 ^ a3
