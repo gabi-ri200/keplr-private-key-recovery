@@ -252,3 +252,12 @@ def _mix_columns(state: List[int]) -> None:
         base = column * 4
         a0, a1, a2, a3 = state[base : base + 4]
         state[base] = _xtime(a0) ^ _xtime(a1) ^ a1 ^ a2 ^ a3
+        state[base + 1] = a0 ^ _xtime(a1) ^ _xtime(a2) ^ a2 ^ a3
+        state[base + 2] = a0 ^ a1 ^ _xtime(a2) ^ _xtime(a3) ^ a3
+        state[base + 3] = _xtime(a0) ^ a0 ^ a1 ^ a2 ^ _xtime(a3)
+
+
+def aes128_encrypt_block(block: bytes, key: bytes) -> bytes:
+    """Encrypt a single 16 byte block with AES-128."""
+    if len(block) != BLOCK_BYTES:
+        raise RecoveryError("aes block must be 16 bytes")
