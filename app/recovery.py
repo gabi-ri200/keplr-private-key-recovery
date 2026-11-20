@@ -261,3 +261,11 @@ def aes128_encrypt_block(block: bytes, key: bytes) -> bytes:
     """Encrypt a single 16 byte block with AES-128."""
     if len(block) != BLOCK_BYTES:
         raise RecoveryError("aes block must be 16 bytes")
+    words = _expand_key(key)
+    state = list(block)
+    _add_round_key(state, words, 0)
+    for round_index in range(1, 10):
+        _sub_bytes(state)
+        _shift_rows(state)
+        _mix_columns(state)
+        _add_round_key(state, words, round_index * 4)
