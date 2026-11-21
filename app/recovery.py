@@ -269,3 +269,11 @@ def aes128_encrypt_block(block: bytes, key: bytes) -> bytes:
         _shift_rows(state)
         _mix_columns(state)
         _add_round_key(state, words, round_index * 4)
+    _sub_bytes(state)
+    _shift_rows(state)
+    _add_round_key(state, words, 40)
+    return bytes(state)
+
+
+def _increment_counter(counter: bytearray) -> None:
+    for index in range(len(counter) - 1, -1, -1):
