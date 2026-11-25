@@ -286,3 +286,11 @@ def aes128_ctr(data: bytes, key: bytes, iv: bytes) -> bytes:
     """Apply AES-128-CTR; the operation is its own inverse."""
     if len(iv) != BLOCK_BYTES:
         raise RecoveryError("iv must be 16 bytes")
+    counter = bytearray(iv)
+    output = bytearray()
+    for offset in range(0, len(data), BLOCK_BYTES):
+        stream = aes128_encrypt_block(bytes(counter), key)
+        chunk = data[offset : offset + BLOCK_BYTES]
+        output.extend(a ^ b for a, b in zip(chunk, stream))
+        _increment_counter(counter)
+    return bytes(output)
