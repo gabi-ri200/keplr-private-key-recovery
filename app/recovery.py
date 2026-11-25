@@ -277,3 +277,12 @@ def aes128_encrypt_block(block: bytes, key: bytes) -> bytes:
 
 def _increment_counter(counter: bytearray) -> None:
     for index in range(len(counter) - 1, -1, -1):
+        counter[index] = (counter[index] + 1) & 0xFF
+        if counter[index]:
+            return
+
+
+def aes128_ctr(data: bytes, key: bytes, iv: bytes) -> bytes:
+    """Apply AES-128-CTR; the operation is its own inverse."""
+    if len(iv) != BLOCK_BYTES:
+        raise RecoveryError("iv must be 16 bytes")
