@@ -294,3 +294,12 @@ def aes128_ctr(data: bytes, key: bytes, iv: bytes) -> bytes:
         output.extend(a ^ b for a, b in zip(chunk, stream))
         _increment_counter(counter)
     return bytes(output)
+
+
+def parse_keystore(raw: str) -> Keystore:
+    """Parse a keystore JSON document or a path to one."""
+    if not isinstance(raw, str) or not raw.strip():
+        raise RecoveryError("keystore input must not be empty")
+    text = raw.strip()
+    if text.startswith("{"):
+        try:
