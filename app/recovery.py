@@ -303,3 +303,11 @@ def parse_keystore(raw: str) -> Keystore:
     text = raw.strip()
     if text.startswith("{"):
         try:
+            data = json.loads(text)
+        except json.JSONDecodeError as exc:
+            raise RecoveryError(f"invalid keystore JSON: {exc.msg}") from exc
+    else:
+        try:
+            with open(text, "r", encoding="utf-8") as handle:
+                data = json.load(handle)
+        except OSError as exc:
