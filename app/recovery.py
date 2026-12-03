@@ -311,3 +311,12 @@ def parse_keystore(raw: str) -> Keystore:
             with open(text, "r", encoding="utf-8") as handle:
                 data = json.load(handle)
         except OSError as exc:
+            raise RecoveryError(f"cannot read keystore: {exc.strerror}") from exc
+        except json.JSONDecodeError as exc:
+            raise RecoveryError(f"invalid keystore JSON: {exc.msg}") from exc
+    return Keystore.from_dict(data)
+
+
+def decrypt_keystore(keystore: Keystore, password: str) -> bytes:
+    """Verify the MAC and return the decrypted payload for one password."""
+    derived = derive_key(password, keystore.kdfparams)
