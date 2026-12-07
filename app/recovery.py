@@ -320,3 +320,11 @@ def parse_keystore(raw: str) -> Keystore:
 def decrypt_keystore(keystore: Keystore, password: str) -> bytes:
     """Verify the MAC and return the decrypted payload for one password."""
     derived = derive_key(password, keystore.kdfparams)
+    expected = compute_mac(derived, keystore.ciphertext)
+    if not hmac.compare_digest(expected, keystore.mac):
+        raise RecoveryError("integrity check failed for the supplied password")
+    return aes128_ctr(keystore.ciphertext, derived[:16], keystore.cipherparams.iv)
+
+
+def recover_with_candidates(
+    keystore: Keystore,
