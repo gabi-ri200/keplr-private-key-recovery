@@ -328,3 +328,12 @@ def decrypt_keystore(keystore: Keystore, password: str) -> bytes:
 
 def recover_with_candidates(
     keystore: Keystore,
+    candidates: Iterable[str],
+) -> RecoveryResult:
+    """Try candidate passwords in order and return the first success."""
+    attempts = 0
+    for candidate in candidates:
+        attempts += 1
+        try:
+            plaintext = decrypt_keystore(keystore, candidate)
+        except RecoveryError:
