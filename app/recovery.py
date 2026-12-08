@@ -337,3 +337,11 @@ def recover_with_candidates(
         try:
             plaintext = decrypt_keystore(keystore, candidate)
         except RecoveryError:
+            continue
+        return RecoveryResult(
+            plaintext=plaintext,
+            password=candidate,
+            attempts=attempts,
+            keystore=keystore,
+        )
+    raise RecoveryError(
