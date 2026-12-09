@@ -345,3 +345,12 @@ def recover_with_candidates(
             keystore=keystore,
         )
     raise RecoveryError(
+        f"no candidate password matched after {attempts} attempt(s)"
+    )
+
+
+def build_keystore(
+    payload: bytes,
+    password: str,
+    salt: bytes,
+    iv: bytes,
