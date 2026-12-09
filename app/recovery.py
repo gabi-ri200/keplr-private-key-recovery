@@ -354,3 +354,11 @@ def build_keystore(
     password: str,
     salt: bytes,
     iv: bytes,
+    kdfparams: Optional[dict] = None,
+) -> Keystore:
+    """Encrypt a payload into a keystore envelope (used for fixtures and re-wrapping)."""
+    params = KdfParams.from_dict(
+        kdfparams
+        or {
+            "kdf": "pbkdf2",
+            "salt": salt.hex(),
