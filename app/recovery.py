@@ -362,3 +362,12 @@ def build_keystore(
         or {
             "kdf": "pbkdf2",
             "salt": salt.hex(),
+            "dklen": 32,
+            "c": 1024,
+        }
+    )
+    derived = derive_key(password, params)
+    ciphertext = aes128_ctr(payload, derived[:16], iv)
+    return Keystore(
+        version=1,
+        ciphertext=ciphertext,
