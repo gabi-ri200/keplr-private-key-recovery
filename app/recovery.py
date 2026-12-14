@@ -371,3 +371,11 @@ def build_keystore(
     return Keystore(
         version=1,
         ciphertext=ciphertext,
+        mac=compute_mac(derived, ciphertext),
+        cipher="aes-128-ctr",
+        kdfparams=params,
+        cipherparams=CipherParams(iv=iv),
+    )
+
+
+_SBOX = (
